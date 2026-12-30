@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "content_id": "20261229_RN001_SHORT",
+  "format": "short",
+  "title": "Kenapa Overthinking Muncul Saat Malam Hari?",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "duration_seconds": 52.0,
+  "audio_duration_seconds": null,
+  "palette": {
+    "navy": "#10182B",
+    "teal": "#174C50",
+    "ivory": "#F3EBDD",
+    "amber": "#F2B65D"
+  },
+  "scenes": [
+    {
+      "scene_id": "S1_HOOK",
+      "start": 0.0,
+      "end": 3.0,
+      "beat": "hook",
+      "headline": "Otak Aktif Tepat Saat Lampu Mati?",
+      "subheadline": "Bukan karena kamu lemah. Ada mekanisme psikologisnya.",
+      "narration": "Pernah merasa pikiran justru paling berisik tepat saat lampu kamar dimatikan?",
+      "visual_type": "kinetic_title",
+      "diagram_labels": ["23:00 WIB", "Stimulasi Turun", "Pikiran Naik"],
+      "transition": "fade",
+      "accent_color": "#F2B65D"
+    },
+    {
+      "scene_id": "S2_CONTEXT",
+      "start": 3.0,
+      "end": 12.0,
+      "beat": "context",
+      "headline": "Distraksi Harian Berhenti",
+      "subheadline": "Siang hari penuh tugas. Malam memberi ruang kosong bagi emosi yang tertunda.",
+      "narration": "Sepanjang hari perhatianmu tersita pekerjaan, pesan masuk, dan rutinitas. Saat sepi, otak memanggil hal yang belum sempat diproses.",
+      "visual_type": "thought_loop",
+      "diagram_labels": ["Tugas Harian", "Kebisingan", "Keheningan Malam", "Emosi Tertunda"],
+      "transition": "slide_up",
+      "accent_color": "#174C50"
+    },
+    {
+      "scene_id": "S3_CORE",
+      "start": 12.0,
+      "end": 44.0,
+      "beat": "core",
+      "headline": "Kelelahan Prefrontal Cortex",
+      "subheadline": "Kontrol rasional melemah, sinyal kewaspadaan lebih dominan.",
+      "narration": "Menjelang tidur, energi untuk regulasi kognitif menurun. Pikiran mencari kepastian dari skenario masa depan yang sebenarnya belum terjadi, sehingga kekhawatiran terasa jauh lebih besar dari siang hari.",
+      "visual_type": "balance_scale",
+      "diagram_labels": ["Kontrol Rasional Turun", "Sinyal Kewaspadaan Naik"],
+      "transition": "slide_left",
+      "accent_color": "#F2B65D"
+    },
+    {
+      "scene_id": "S4_CTA",
+      "start": 44.0,
+      "end": 52.0,
+      "beat": "cta",
+      "headline": "Cara Menurunkan Ruminasi Malam",
+      "subheadline": "Tulis satu kekhawatiran utama sebelum tidur agar otak tidak menyimpannya sebagai alarm.",
+      "narration": "Pembahasan lengkapnya ada di link pin komentar. Klik link yang sudah kami sematkan di komentar.",
+      "visual_type": "cta_card",
+      "diagram_labels": ["RUANG NALAR", "Link Pin Komentar"],
+      "transition": "fade",
+      "accent_color": "#F2B65D"
+    }
+  ]
+}

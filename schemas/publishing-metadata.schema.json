@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ruangnalar.id/schemas/publishing-metadata.schema.json",
+  "title": "RUANG NALAR Platform Publishing Metadata",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "content_id",
+    "format",
+    "cta",
+    "pinned_comment_draft",
+    "platforms"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "content_id": { "type": "string", "minLength": 3 },
+    "format": { "type": "string", "enum": ["long", "short"] },
+    "parent_long_id": { "type": ["string", "null"] },
+    "parent_long_url": { "type": ["string", "null"] },
+    "cta": { "type": "string", "minLength": 5 },
+    "pinned_comment_draft": { "type": "string", "minLength": 5 },
+    "thumbnail_brief_16_9": { "type": "string" },
+    "cover_brief_9_16": { "type": "string" },
+    "instagram_story_poll": {
+      "type": ["object", "null"],
+      "properties": {
+        "question": { "type": "string" },
+        "options": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 2,
+          "maxItems": 4
+        }
+      }
+    },
+    "platforms": {
+      "type": "object",
+      "required": ["youtube", "instagram", "facebook", "tiktok"],
+      "properties": {
+        "youtube": {
+          "type": "object",
+          "required": ["title", "description", "tags"],
+          "properties": {
+            "title": { "type": "string", "minLength": 3, "maxLength": 100 },
+            "description": { "type": "string", "minLength": 10, "maxLength": 5000 },
+            "tags": { "type": "array", "items": { "type": "string" } },
+            "hashtags": { "type": "array", "items": { "type": "string" } },
+            "privacy_status": { "type": "string", "enum": ["private", "unlisted", "public"], "default": "private" }
+          }
+        },
+        "instagram": {
+          "type": "object",
+          "required": ["title", "caption", "hashtags"],
+          "properties": {
+            "title": { "type": "string", "minLength": 3 },
+            "caption": { "type": "string", "minLength": 10, "maxLength": 2200 },
+            "hashtags": { "type": "array", "items": { "type": "string" }, "maxItems": 30 }
+          }
+        },
+        "facebook": {
+          "type": "object",
+          "required": ["title", "description", "hashtags"],
+          "properties": {
+            "title": { "type": "string", "minLength": 3 },
+            "description": { "type": "string", "minLength": 10 },
+            "hashtags": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "tiktok": {
+          "type": "object",
+          "required": ["title", "caption", "hashtags"],
+          "properties": {
+            "title": { "type": "string", "minLength": 3 },
+            "caption": { "type": "string", "minLength": 10, "maxLength": 2200 },
+            "hashtags": { "type": "array", "items": { "type": "string" } },
+            "privacy_level": {
+              "type": "string",
+              "enum": ["SELF_ONLY", "MUTUAL_FOLLOW_FRIENDS", "FOLLOWER_OF_CREATOR", "PUBLIC_TO_EVERYONE"],
+              "default": "SELF_ONLY"
+            }
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

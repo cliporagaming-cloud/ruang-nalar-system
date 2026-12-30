@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ruangnalar.id/schemas/project.schema.json",
+  "title": "RUANG NALAR Project Manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "content_id",
+    "format",
+    "title",
+    "voiceover_path",
+    "scene_plan_path",
+    "metadata_path",
+    "approval_status"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "content_id": { "type": "string", "pattern": "^[A-Z0-9_-]{3,40}$" },
+    "format": { "type": "string", "enum": ["long", "short"] },
+    "title": { "type": "string", "minLength": 5, "maxLength": 150 },
+    "topic": { "type": "string", "minLength": 3 },
+    "parent_long_id": { "type": ["string", "null"] },
+    "parent_long_url": { "type": ["string", "null"] },
+    "voiceover_path": { "type": "string", "minLength": 1 },
+    "voiceover_source": {
+      "type": "string",
+      "enum": ["google_ai_studio_manual", "manual_mp3", "manual_wav", "fixture"]
+    },
+    "scene_plan_path": { "type": "string", "minLength": 1 },
+    "metadata_path": { "type": "string", "minLength": 1 },
+    "subtitles_path": { "type": ["string", "null"] },
+    "handoff_path": { "type": ["string", "null"] },
+    "approval_status": {
+      "type": "string",
+      "enum": [
+        "IDEA",
+        "DRAFT",
+        "RESEARCHING",
+        "RESEARCH_REVIEW",
+        "SCRIPT_DRAFT",
+        "SCRIPT_APPROVED",
+        "PRODUCTION_READY",
+        "PROCESSING",
+        "RENDERING",
+        "QC_PENDING",
+        "QC_FAILED",
+        "QC_PASSED",
+        "AWAITING_APPROVAL",
+        "PENDING_APPROVAL",
+        "APPROVED",
+        "SCHEDULED",
+        "PUBLISHING",
+        "PUBLISHED",
+        "PUBLISH_FAILED",
+        "ARCHIVED"
+      ]
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["asset_id", "type", "path"],
+        "properties": {
+          "asset_id": { "type": "string" },
+          "type": { "type": "string", "enum": ["audio", "image", "video", "font", "json", "subtitle", "cover"] },
+          "path": { "type": "string" }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

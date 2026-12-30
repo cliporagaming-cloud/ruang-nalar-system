@@ -1,0 +1,26 @@
+{
+  "name": "RUANG NALAR SYSTEM V3.1",
+  "short_name": "RUANG NALAR",
+  "description": "Mobile-first cloud content production, QC, approval, and DRY-RUN publishing center (Rp0 Policy).",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#10182B",
+  "theme_color": "#10182B",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

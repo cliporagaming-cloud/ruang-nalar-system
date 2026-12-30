@@ -1,0 +1,17 @@
+{
+  "included_as_reference": [
+    "Nafeean-V4.0-Full-System.zip: quality gates, free-first guardrails, runbook, handoff concepts, installation/test guidance",
+    "Nafeean-Long-Skill-V4.0-CLAUDE-READY.zip: long-form workflow concepts only",
+    "Nafeean-Shorts-Skill-V4.0-CLAUDE-READY.zip: short-form workflow concepts only",
+    "Motion-Graphics-by-Nafeeàn-v3.0.zip: QC, deterministic render, research/engagement concepts",
+    "RUANG_NALAR_Content_Control_Center.xlsx: copied as initial control-center workbook"
+  ],
+  "excluded_from_RUANG_NALAR": [
+    "Nara character bible and visual sheet",
+    "generate_nara_textures.py",
+    "Blender 3D character pipeline",
+    "ElevenLabs Alam sample and voice-specific instructions",
+    "Ruang Samar horror storytelling skill and assets"
+  ],
+  "reason": "Brand and workflow mismatch; RUANG NALAR uses faceless 2D motion graphics and Google AI Studio manual voiceover."
+}
