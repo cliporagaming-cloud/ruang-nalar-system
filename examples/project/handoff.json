@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "parent_long_id": "20261229_RN001_LONG",
+  "long_title": "Mengapa Pikiran Lebih Bising di Malam Hari dan Cara Mengelolanya",
+  "parent_long_url": null,
+  "topic": "Ruminasi malam hari dan regulasi emosi",
+  "audience": "Dewasa muda Indonesia usia 18–35 yang sering mengalami overthinking menjelang tidur",
+  "key_promise": "Memahami alasan kognitif di balik overthinking malam hari dengan pendekatan praktis berbasis bukti tanpa menghakimi diri.",
+  "visual_style": "faceless_2d_motion_graphics",
+  "voiceover_source": "google_ai_studio_manual",
+  "verified_audio_duration_seconds": null,
+  "research_notes": [
+    {
+      "claim": "Ruminasi berulang di malam hari berkaitan dengan kelelahan kontrol eksekutif serta menurunnya distraksi eksternal.",
+      "source_title": "Rumination and Sleep Quality: Cognitive Mechanisms (Educational Reference)",
+      "publisher": "American Psychological Association (APA)",
+      "published_date": "2024-05-01",
+      "url": "https://www.apa.org/topics/sleep",
+      "verified": false
+    }
+  ],
+  "short_candidates": [
+    {
+      "candidate_id": "S1",
+      "source_start_seconds": null,
+      "source_end_seconds": null,
+      "timestamps_verified": false,
+      "hook": "Otak aktif tepat saat lampu dimatikan?",
+      "context": "Siang hari penuh distraksi eksternal, malam menyisakan ruang kosong bagi emosi tertunda.",
+      "core_point": "Energi regulasi rasional melemah di akhir hari sehingga sinyal kewaspadaan terasa lebih dominan.",
+      "payoff": "Memindahkan beban kekhawatiran ke catatan singkat sebelum tidur membantu menurunkan alarm mental.",
+      "cta": "Pembahasan lengkapnya ada di link pin komentar. Klik link yang sudah kami sematkan di komentar.",
+      "visual_notes": "2D thought loop & balance scale dalam palet Navy/Teal/Ivory/Amber.",
+      "instagram_story_poll": {
+        "question": "Pikiranmu paling sering berisik jam berapa?",
+        "options": ["22:00–00:00", "Lewat tengah malam"]
+      }
+    }
+  ],
+  "qc_status": "PENDING"
+}

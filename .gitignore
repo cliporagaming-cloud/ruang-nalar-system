@@ -1,0 +1,67 @@
+# Environment & Secrets (NEVER commit credentials)
+.env
+.env.*
+!.env.example
+*.env
+!*.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+credentials*.json
+*secret*.json
+*service-account*.json
+*service_account*.json
+secrets/
+private/
+tokens/
+
+# Python & Tests
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Node, Frontend & Remotion Build Caches
+node_modules/
+dist/
+out/
+*.tsbuildinfo
+render_staging/
+public/render_staging/
+
+# Runtime Databases, Backups & Logs
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.log
+data/
+backups/
+renders/
+media/
+exports/
+
+# Archives & Packages
+*.zip
+*.tar.gz
+
+# Personal Media / Rendered Audio & Video Assets
+*.mp3
+*.mp4
+*.wav
+*.m4a
+*.mov
+*.avi
+*.aac
+*.flac
+*.mkv
+*.webm
+
+# OS Artifacts
+.DS_Store
+Thumbs.db

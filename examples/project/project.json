@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "content_id": "20261229_RN001_SHORT",
+  "format": "short",
+  "title": "Kenapa Overthinking Muncul Saat Malam Hari?",
+  "topic": "Overthinking malam hari dan beban kognitif setelah lelah",
+  "parent_long_id": "20261229_RN001_LONG",
+  "parent_long_url": null,
+  "voiceover_path": "voiceover.mp3",
+  "voiceover_source": "google_ai_studio_manual",
+  "scene_plan_path": "scene_plan.json",
+  "metadata_path": "publishing_metadata.json",
+  "subtitles_path": "subtitles.srt",
+  "handoff_path": "handoff.json",
+  "approval_status": "IDEA",
+  "assets": [
+    {
+      "asset_id": "AST-VO-001",
+      "type": "audio",
+      "path": "voiceover.mp3"
+    },
+    {
+      "asset_id": "AST-SP-001",
+      "type": "json",
+      "path": "scene_plan.json"
+    }
+  ]
+}

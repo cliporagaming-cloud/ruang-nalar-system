@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ruangnalar.id/schemas/handoff.schema.json",
+  "title": "RUANG NALAR Long-to-Shorts Verified Handoff",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "parent_long_id",
+    "long_title",
+    "topic",
+    "key_promise",
+    "research_notes",
+    "voiceover_source",
+    "short_candidates",
+    "qc_status"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "parent_long_id": { "type": "string", "minLength": 3 },
+    "long_title": { "type": "string", "minLength": 5 },
+    "parent_long_url": { "type": ["string", "null"] },
+    "topic": { "type": "string", "minLength": 3 },
+    "audience": { "type": "string" },
+    "key_promise": { "type": "string", "minLength": 5 },
+    "visual_style": { "type": "string", "const": "faceless_2d_motion_graphics" },
+    "voiceover_source": { "type": "string", "enum": ["google_ai_studio_manual", "manual_mp3", "manual_wav", "fixture"] },
+    "verified_audio_duration_seconds": { "type": ["number", "null"] },
+    "research_notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim", "source_title", "publisher", "url", "verified"],
+        "properties": {
+          "claim": { "type": "string" },
+          "source_title": { "type": "string" },
+          "publisher": { "type": "string" },
+          "published_date": { "type": ["string", "null"] },
+          "url": { "type": "string" },
+          "verified": { "type": "boolean" }
+        }
+      }
+    },
+    "short_candidates": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": [
+          "candidate_id",
+          "source_start_seconds",
+          "source_end_seconds",
+          "timestamps_verified",
+          "hook",
+          "context",
+          "core_point",
+          "payoff",
+          "cta"
+        ],
+        "properties": {
+          "candidate_id": { "type": "string" },
+          "source_start_seconds": { "type": ["number", "null"], "minimum": 0 },
+          "source_end_seconds": { "type": ["number", "null"], "minimum": 0 },
+          "timestamps_verified": { "type": "boolean" },
+          "hook": { "type": "string", "minLength": 3 },
+          "context": { "type": "string", "minLength": 3 },
+          "core_point": { "type": "string", "minLength": 5 },
+          "payoff": { "type": "string", "minLength": 3 },
+          "cta": {
+            "type": "string",
+            "const": "Pembahasan lengkapnya ada di link pin komentar. Klik link yang sudah kami sematkan di komentar."
+          },
+          "visual_notes": { "type": "string" },
+          "instagram_story_poll": {
+            "type": ["object", "null"],
+            "properties": {
+              "question": { "type": "string" },
+              "options": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "qc_status": { "type": "string", "enum": ["PASS", "FAIL", "PENDING"] }
+  },
+  "additionalProperties": true
+}

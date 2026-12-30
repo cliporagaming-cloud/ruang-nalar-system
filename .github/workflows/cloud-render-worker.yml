@@ -1,0 +1,64 @@
+name: RUANG NALAR V3.1 Cloud Render Worker (Rp0)
+
+on:
+  workflow_dispatch:
+    inputs:
+      render_job_id:
+        description: "Optional specific queued render job ID"
+        required: false
+        default: ""
+      backend_url:
+        description: "Public HTTPS URL of RUANG NALAR Backend API"
+        required: false
+        default: ""
+
+jobs:
+  cloud-render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install system FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: |
+            orchestrator/requirements.txt
+            backend/requirements.txt
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: engine/remotion/package-lock.json
+
+      - name: Install worker Python & Remotion dependencies
+        run: |
+          pip install --no-cache-dir -r orchestrator/requirements.txt -r backend/requirements.txt
+          cd engine/remotion && npm ci --no-audit --no-fund && npx remotion browser ensure
+
+      - name: Execute cloud render cycle (Rp0)
+        env:
+          RN_BACKEND_URL: ${{ github.event.inputs.backend_url || secrets.RN_BACKEND_URL }}
+          RN_WORKER_SECRET: ${{ secrets.RN_WORKER_SECRET }}
+          RN_RENDER_CONCURRENCY: "2"
+          RN_WORKER_ID: "gh-actions-${{ github.run_id }}"
+        run: |
+          if [ -z "$RN_BACKEND_URL" ] || [ -z "$RN_WORKER_SECRET" ]; then
+            echo "Set RN_BACKEND_URL and RN_WORKER_SECRET in GitHub Actions Secrets before live runs."
+            exit 0
+          fi
+          JOB_ARG=""
+          if [ -n "${{ github.event.inputs.render_job_id }}" ]; then
+            JOB_ARG="--job-id ${{ github.event.inputs.render_job_id }}"
+          fi
+          python -m backend.app.cloud_worker --once --provider github_actions $JOB_ARG
