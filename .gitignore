@@ -13,13 +13,13 @@ credentials*.json
 *secret*.json
 *service-account*.json
 *service_account*.json
-secrets/
-private/
-tokens/
+/secrets/
+/private/
+/tokens/
 
 # Python & Tests
-.venv/
-venv/
+/.venv/
+/venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -27,11 +27,14 @@ __pycache__/
 
 # Node, Frontend & Remotion Build Caches
 node_modules/
-dist/
-out/
+/dist/
+/frontend/dist/
+/engine/remotion/dist/
+/out/
+/engine/remotion/out/
 *.tsbuildinfo
-render_staging/
-public/render_staging/
+/render_staging/
+/engine/remotion/public/render_staging/
 
 # Runtime Databases, Backups & Logs
 *.db
@@ -40,11 +43,11 @@ public/render_staging/
 *.sqlite
 *.sqlite3
 *.log
-data/
-backups/
-renders/
-media/
-exports/
+/data/
+/backups/
+/renders/
+/media/
+/exports/
 
 # Archives & Packages
 *.zip
