@@ -43,7 +43,7 @@ jobs:
 
       - name: Install worker Python & Remotion dependencies
         run: |
-          pip install --no-cache-dir -r orchestrator/requirements.txt -r backend/requirements.txt
+          pip install -r orchestrator/requirements.txt -r backend/requirements.txt
           cd engine/remotion && npm ci --no-audit --no-fund && npx remotion browser ensure
 
       - name: Execute cloud render cycle (Rp0)
