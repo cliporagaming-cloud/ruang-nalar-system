@@ -317,6 +317,7 @@ def login(
         (user["id"], tok_hash, ua, exp, now, now),
     )
     record_audit(conn, user["username"], "USER_LOGIN", "user", str(user["id"]), {"ua": ua})
+    conn.commit()
     response.set_cookie(
         key="rn_session",
         value=raw_token,
@@ -340,6 +341,7 @@ def logout(
 ) -> dict[str, Any]:
     conn.execute("DELETE FROM sessions WHERE id = ?", (user["session_id"],))
     record_audit(conn, user["username"], "USER_LOGOUT", "session", str(user["session_id"]), {})
+    conn.commit()
     response.delete_cookie("rn_session")
     return {"ok": True}
 
